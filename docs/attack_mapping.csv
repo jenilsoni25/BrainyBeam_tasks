@@ -1,0 +1,41 @@
+attack_name,attack_family,binary_label,description
+normal,Normal,Benign,Normal network connection
+back,DoS,Attack,Denial of Service
+land,DoS,Attack,Denial of Service
+neptune,DoS,Attack,Denial of Service
+pod,DoS,Attack,Denial of Service
+smurf,DoS,Attack,Denial of Service
+teardrop,DoS,Attack,Denial of Service
+mailbomb,DoS,Attack,Denial of Service
+apache2,DoS,Attack,Denial of Service
+processtable,DoS,Attack,Denial of Service
+udpstorm,DoS,Attack,Denial of Service
+ipsweep,Probe,Attack,Network probing/scanning
+nmap,Probe,Attack,Network probing/scanning
+portsweep,Probe,Attack,Network probing/scanning
+satan,Probe,Attack,Network probing/scanning
+mscan,Probe,Attack,Network probing/scanning
+saint,Probe,Attack,Network probing/scanning
+ftp_write,R2L,Attack,Remote-to-local access
+guess_passwd,R2L,Attack,Remote-to-local access
+imap,R2L,Attack,Remote-to-local access
+multihop,R2L,Attack,Remote-to-local access
+phf,R2L,Attack,Remote-to-local access
+spy,R2L,Attack,Remote-to-local access
+warezclient,R2L,Attack,Remote-to-local access
+warezmaster,R2L,Attack,Remote-to-local access
+sendmail,R2L,Attack,Remote-to-local access
+named,R2L,Attack,Remote-to-local access
+snmpgetattack,R2L,Attack,Remote-to-local access
+snmpguess,R2L,Attack,Remote-to-local access
+xlock,R2L,Attack,Remote-to-local access
+xsnoop,R2L,Attack,Remote-to-local access
+httptunnel,R2L,Attack,Remote-to-local access
+worm,R2L,Attack,Remote-to-local access; confirm convention with mentor
+buffer_overflow,U2R,Attack,User-to-root privilege escalation
+loadmodule,U2R,Attack,User-to-root privilege escalation
+perl,U2R,Attack,User-to-root privilege escalation
+rootkit,U2R,Attack,User-to-root privilege escalation
+sqlattack,U2R,Attack,User-to-root privilege escalation
+xterm,U2R,Attack,User-to-root privilege escalation
+ps,U2R,Attack,User-to-root privilege escalation

@@ -1,0 +1,53 @@
+{
+  "dataset": "NSL-KDD",
+  "source_note": "KDDTrain+ was downloaded from a Zenodo-hosted mirror. KDDTest+ was downloaded from the jmnwong GitHub repository. The original NSL-KDD dataset documentation is hosted by UNB.",
+  "files": {
+    "KDDTrain+.txt": {
+      "url": "https://zenodo.org/records/17424143/files/KDDTrain%2B.txt?download=1",
+      "source": "Zenodo-hosted mirror",
+      "delimiter": "TAB",
+      "expected_rows": 125973,
+      "expected_md5": "120b13c9092ab72d4902f2079143cc2c",
+      "observed_md5": "120b13c9092ab72d4902f2079143cc2c",
+      "checksum_note": "Checksum configured for the Zenodo-hosted mirror."
+    },
+    "KDDTest+.txt": {
+      "url": "https://raw.githubusercontent.com/jmnwong/NSL-KDD-Dataset/master/KDDTest%2B.txt",
+      "source": "GitHub mirror (jmnwong/NSL-KDD-Dataset)",
+      "delimiter": "COMMA",
+      "expected_rows": 22544,
+      "expected_md5": "7c6d1b1af246690766394920d6b4c751",
+      "observed_md5": "7c6d1b1af246690766394920d6b4c751",
+      "checksum_note": "Pinned project checksum. For KDDTest+, this checksum was calculated locally and is not claimed to be source-published."
+    }
+  },
+  "train_records": 125973,
+  "test_records": 22544,
+  "network_features": 41,
+  "original_source_columns": 43,
+  "processed_columns": 45,
+  "split_protocol": "Preserve the supplied KDDTrain+ and KDDTest+ partitions. Do not randomly recombine or split them for the primary evaluation.",
+  "label_protocol": "Keep the original attack_name and difficulty_level; derive attack_family and binary_label as additional project columns.",
+  "attack_family_mapping_note": "Family labels are derived using ATTACK_MAP in run_week01.py. The NSL-KDD files provide attack names; family mapping is a project-derived convention and must be cited/approved.",
+  "unseen_test_attack_names": [
+    "apache2",
+    "httptunnel",
+    "mailbomb",
+    "mscan",
+    "named",
+    "processtable",
+    "ps",
+    "saint",
+    "sendmail",
+    "snmpgetattack",
+    "snmpguess",
+    "sqlattack",
+    "udpstorm",
+    "worm",
+    "xlock",
+    "xsnoop",
+    "xterm"
+  ],
+  "generated_at_utc": "2026-12-16T10:20:43.483272+00:00",
+  "md5_note": "MD5 is used as a file identity/integrity check, not as a modern cryptographic security guarantee."
+}
