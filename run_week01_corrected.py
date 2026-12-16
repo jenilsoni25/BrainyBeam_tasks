@@ -1,8 +1,7 @@
 """
 Week 01: NSL-KDD acquisition, verification, label mapping and reporting.
-
 Run from the project root:
-    python run_week01.py
+    python run_week01_corrected.py
 
 This script:
 - Downloads the supplied KDDTrain+ and KDDTest+ partitions.
@@ -406,7 +405,7 @@ def main() -> None:
             "attack_family and binary_label as additional project columns."
         ),
         "attack_family_mapping_note": (
-            "Family labels are derived using ATTACK_MAP in run_week01.py. "
+            "Family labels are derived using ATTACK_MAP in src/label_mapping.py. "
             "The NSL-KDD files provide attack names; family mapping is a "
             "project-derived convention and must be cited/approved."
         ),
