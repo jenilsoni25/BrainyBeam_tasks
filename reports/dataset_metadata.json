@@ -28,7 +28,7 @@
   "processed_columns": 45,
   "split_protocol": "Preserve the supplied KDDTrain+ and KDDTest+ partitions. Do not randomly recombine or split them for the primary evaluation.",
   "label_protocol": "Keep the original attack_name and difficulty_level; derive attack_family and binary_label as additional project columns.",
-  "attack_family_mapping_note": "Family labels are derived using ATTACK_MAP in run_week01.py. The NSL-KDD files provide attack names; family mapping is a project-derived convention and must be cited/approved.",
+  "attack_family_mapping_note": "Family labels are derived using ATTACK_MAP in src/label_mapping.py. The NSL-KDD files provide attack names; family mapping is a project-derived convention and must be cited/approved.",
   "unseen_test_attack_names": [
     "apache2",
     "httptunnel",
@@ -48,6 +48,6 @@
     "xsnoop",
     "xterm"
   ],
-  "generated_at_utc": "2026-12-16T10:20:43.483272+00:00",
+  "generated_at_utc": "2026-12-17T07:51:05.319908+00:00",
   "md5_note": "MD5 is used as a file identity/integrity check, not as a modern cryptographic security guarantee."
 }

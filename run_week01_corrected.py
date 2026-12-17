@@ -23,7 +23,7 @@ import hashlib
 import json
 import sys
 from datetime import datetime, timezone
-
+from src.label_mapping import ATTACK_MAP
 import pandas as pd
 import requests
 
@@ -78,56 +78,6 @@ assert len(COLUMN_NAMES) == 43
 # Conventional NSL-KDD / KDD Cup attack-family grouping.
 # Review this mapping with the project mentor and cite the taxonomy used in
 # the final report. The dataset itself supplies attack names, not family labels.
-ATTACK_MAP = {
-    "normal": "Normal",
-
-    # Denial of Service (DoS)
-    "back": "DoS",
-    "land": "DoS",
-    "neptune": "DoS",
-    "pod": "DoS",
-    "smurf": "DoS",
-    "teardrop": "DoS",
-    "mailbomb": "DoS",
-    "apache2": "DoS",
-    "processtable": "DoS",
-    "udpstorm": "DoS",
-
-    # Probe
-    "ipsweep": "Probe",
-    "nmap": "Probe",
-    "portsweep": "Probe",
-    "satan": "Probe",
-    "mscan": "Probe",
-    "saint": "Probe",
-
-    # Remote-to-Local (R2L)
-    "ftp_write": "R2L",
-    "guess_passwd": "R2L",
-    "imap": "R2L",
-    "multihop": "R2L",
-    "phf": "R2L",
-    "spy": "R2L",
-    "warezclient": "R2L",
-    "warezmaster": "R2L",
-    "sendmail": "R2L",
-    "named": "R2L",
-    "snmpgetattack": "R2L",
-    "snmpguess": "R2L",
-    "xlock": "R2L",
-    "xsnoop": "R2L",
-    "httptunnel": "U2R",
-    "worm": "R2L",
-
-    # User-to-Root (U2R)
-    "buffer_overflow": "U2R",
-    "loadmodule": "U2R",
-    "perl": "U2R",
-    "rootkit": "U2R",
-    "sqlattack": "U2R",
-    "xterm": "U2R",
-    "ps": "U2R",
-}
 
 CATEGORICAL_FEATURES = {"protocol_type", "service", "flag"}
 BINARY_FEATURES = {
@@ -228,7 +178,7 @@ def load_dataset(path: Path) -> pd.DataFrame:
         raise ValueError(f"Unmapped attack labels in {path.name}: {unknown}")
 
     frame["binary_label"] = frame["attack_family"].map(
-        lambda family: "Normal" if family == "Normal" else "Attack"
+        lambda family: "Benign" if family == "Normal" else "Attack"
     )
     return frame
 
@@ -357,7 +307,7 @@ def main() -> None:
         {
             "attack_name": attack_name,
             "attack_family": family,
-            "binary_label": "Normal" if family == "Normal" else "Attack",
+            "binary_label": "Benign" if family == "Normal" else "Attack",
             "mapping_note": "Project mapping; verify taxonomy citation/mentor convention.",
         }
         for attack_name, family in sorted(ATTACK_MAP.items())
@@ -439,6 +389,7 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except Exception as exc:
-        print(f"\n[ERROR] {exc}", file=sys.stderr)
+    except Exception:
+        import traceback
+        traceback.print_exc()
         sys.exit(1)

@@ -15,7 +15,7 @@ multihop,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
 named,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
 neptune,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
 nmap,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-normal,Normal,Normal,Project mapping; verify taxonomy citation/mentor convention.
+normal,Normal,Benign,Project mapping; verify taxonomy citation/mentor convention.
 perl,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
 phf,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
 pod,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.

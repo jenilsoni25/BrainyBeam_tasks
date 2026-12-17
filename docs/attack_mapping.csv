@@ -30,7 +30,7 @@ snmpgetattack,R2L,Attack,Remote-to-local access
 snmpguess,R2L,Attack,Remote-to-local access
 xlock,R2L,Attack,Remote-to-local access
 xsnoop,R2L,Attack,Remote-to-local access
-httptunnel,R2L,Attack,Remote-to-local access
+httptunnel,U2R,Attack,User-to-root privilege escalation
 worm,R2L,Attack,Remote-to-local access; confirm convention with mentor
 buffer_overflow,U2R,Attack,User-to-root privilege escalation
 loadmodule,U2R,Attack,User-to-root privilege escalation

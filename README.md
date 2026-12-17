@@ -1,139 +1,178 @@
 # Explainable RAG Cybersecurity Assistant for Network Threat Detection
 
+An MSc Data Science and Cybersecurity project focused on network intrusion detection, explainable threat analysis, and contextual cybersecurity insights.
+
 ## 1. Project Overview
 
-The **Explainable RAG Cybersecurity Assistant for Network Threat Detection** is a data science and cybersecurity project focused on understanding network traffic, detecting potential intrusions, and providing explainable insights into security threats.
+The **Explainable RAG Cybersecurity Assistant for Network Threat Detection** aims to develop a system that can analyze network traffic, identify potential threats, explain detection results, and provide relevant cybersecurity information.
 
-The project aims to combine machine learning, Explainable AI (XAI), and Retrieval-Augmented Generation (RAG) to support network threat detection and interpretation.
+The planned system will combine:
 
-The initial development phase uses the **NSL-KDD dataset** to establish a verified and structured foundation for subsequent experiments.
+- **Machine Learning:** Network intrusion detection and attack classification.
+- **Explainable AI (XAI):** Interpretation of model predictions.
+- **Retrieval-Augmented Generation (RAG):** Retrieval of relevant cybersecurity knowledge to provide contextual explanations.
 
-This repository contains the completed **Week 01 – Dataset Acquisition, Verification, Preprocessing, and Analysis** work.
+The project is currently in its initial development phase, focusing on acquiring, verifying, preprocessing, and documenting the NSL-KDD dataset.
 
 ## 2. Project Objectives
 
-- Acquire and verify the NSL-KDD dataset.
-- Understand network traffic features and attack categories.
-- Preserve the original training and testing partitions.
-- Perform data preprocessing and quality validation.
-- Map individual attack names into broader attack families.
-- Identify attack patterns and unseen attack names.
-- Generate structured reports for further analysis.
-- Prepare reliable data for subsequent machine learning experiments.
+1. Acquire and verify the NSL-KDD dataset.
+2. Preserve the original training and testing partitions.
+3. Perform data quality checks and preprocessing.
+4. Map individual attack names into broader attack categories.
+5. Prepare structured datasets for machine learning.
+6. Develop intrusion detection models.
+7. Integrate Explainable AI techniques.
+8. Explore RAG-based cybersecurity explanations.
 
-## 3. Dataset – NSL-KDD
+## 3. Dataset Information
 
-The project uses the **NSL-KDD dataset**, a benchmark dataset commonly used for network intrusion detection research.
+### NSL-KDD Dataset
 
-It contains network connection records representing both normal network activity and different categories of cyberattacks.
+The project uses the **NSL-KDD network intrusion detection dataset**, which contains normal network connections and different types of network attacks.
 
-### Dataset Details
+| Dataset file | Records | Purpose |
+|---|---:|---|
+| KDDTrain+ | 125,973 | Training |
+| KDDTest+ | 22,544 | Testing |
 
-| Description | Training Set | Testing Set |
-|---|---:|---:|
-| Total Records | 125,973 | 22,544 |
-| Network Features | 41 | 41 |
-| Original Label Columns | 2 | 2 |
-| Total Original Columns | 43 | 43 |
+**Dataset structure:**
 
-The original dataset contains:
-- 41 network traffic features
-- Attack name
-- Difficulty level
+- 41 network traffic features.
+- 1 original attack-name label.
+- 1 difficulty-level field.
+- 43 original columns.
+- 45 columns after adding two derived labels.
 
-### Dataset Files
+### Dataset Sources
 
-| File | Description |
-|---|---|
-| `KDDTrain+.txt` | Original training dataset |
-| `KDDTest+.txt` | Original testing dataset |
-| `train_verified.csv` | Processed and verified training dataset |
-| `test_verified.csv` | Processed and verified testing dataset |
+The project uses the following dataset mirrors:
 
-### Dataset Provenance
+- **KDDTrain+:** [Zenodo-hosted mirror](https://zenodo.org/records/17424143)
+- **KDDTest+:** [GitHub NSL-KDD dataset mirror](https://github.com/jmnwong/NSL-KDD-Dataset)
+- **Original dataset documentation:** [University of New Brunswick (UNB)](https://www.unb.ca/cic/datasets/nsl.html)
 
-- Dataset reference: [UNB NSL-KDD Dataset](https://www.unb.ca/cic/datasets/nsl.html)
-- Download mirror: [NSL-KDD on Zenodo](https://zenodo.org/records/17424143)
-
-The downloaded dataset files are verified using their expected MD5 checksums and record counts.
+The training and testing files have separate download sources. The project does not claim that both files were downloaded from the same source.
 
 ## 4. Attack Categories
 
-Individual attack names are grouped into five major categories.
+Individual attack names are mapped into five broader categories.
 
-| Attack Family | Description |
+| Category | Description |
 |---|---|
-| Normal | Legitimate network traffic |
-| DoS | Denial of Service attacks |
-| Probe | Network scanning and reconnaissance |
-| R2L | Remote-to-Local attacks |
-| U2R | User-to-Root privilege escalation |
+| Normal | Benign network activity |
+| DoS | Denial of Service |
+| Probe | Surveillance and scanning |
+| R2L | Remote to Local |
+| U2R | User to Root |
 
-The attack family labels are derived using a project-defined mapping convention. The original attack names are preserved.
+The mapping is maintained in:
 
-## 5. Week 01 – Completed Work
+`docs/attack_mapping.csv`
 
-Week 01 focused on acquiring, verifying, preprocessing, and analyzing the NSL-KDD dataset.
+The NSL-KDD dataset supplies individual attack names. The broader attack-family labels are derived using the project's mapping convention in `src/label_mapping.py`.
 
-### 5.1 Dataset Acquisition
+Some attack-family classifications can vary across published taxonomies. Therefore, the mapping should be treated as a documented project convention and reviewed against appropriate references and mentor guidance.
 
-- Acquired the original NSL-KDD training and testing datasets.
-- Stored raw dataset files separately.
-- Verified dataset files using MD5 checksums.
-- Checked the expected number of records.
+## 5. Week 01 – Dataset Acquisition and Verification
 
-### 5.2 Dataset Verification
+**Status: Completed**
 
-- Verified the original 43-column structure.
-- Confirmed the 41 network features and two label columns.
-- Preserved the official training and testing partitions.
-- Avoided random re-splitting of the dataset.
+The first development phase focused on dataset acquisition, structural verification, label mapping, and reporting.
 
-### 5.3 Data Preprocessing
+### Completed Tasks
 
-- Loaded the original dataset files.
-- Validated and processed network traffic features.
-- Preserved original attack names and difficulty levels.
-- Added two derived columns:
-  - `attack_family`
-  - `binary_label`
-- Exported verified training and testing datasets into CSV format.
+- Acquired KDDTrain+ and KDDTest+.
+- Verified file integrity using pinned MD5 checksums.
+- Checked expected record counts.
+- Verified the original 43-column dataset structure.
+- Confirmed the different delimiters used by the two source files.
+- Preserved the supplied training and testing partitions.
+- Added `attack_family` and `binary_label` columns.
+- Checked missing values and duplicate records.
+- Checked numeric feature validity and infinite values.
+- Checked rate features and binary feature ranges.
+- Generated dataset quality and feature inventory reports.
+- Generated attack-family distribution and metadata reports.
 
-### 5.4 Attack Family Mapping
+### Processed Dataset Structure
 
-- Grouped individual attack names into five attack families.
-- Maintained the original attack labels.
-- Documented the attack mapping convention.
-- Identified attack names appearing in the testing dataset but not in the training dataset.
+The processed datasets contain 45 columns:
 
-### 5.5 Data Quality Analysis
+| Column group | Number of columns |
+|---|---:|
+| Network traffic features | 41 |
+| Original attack name | 1 |
+| Difficulty level | 1 |
+| Derived attack family | 1 |
+| Derived binary label | 1 |
+| **Total** | **45** |
 
-The following validation checks were performed:
+The binary classification labels are:
 
-- Missing value detection
-- Duplicate record detection
-- Numeric data validation
-- Infinite value detection
-- Rate feature validation
-- Binary feature validation
-- Dataset structure validation
-- Training and testing consistency checks
+- `Benign` – Normal network activity.
+- `Attack` – Malicious network activity.
 
-### 5.6 Report Generation
+### Dataset Distribution
 
-Generated structured reports covering:
+Training data:
 
-- Dataset metadata
-- Feature inventory
-- Data quality summary
-- Training attack distribution
-- Testing attack distribution
-- Training attack family distribution
-- Testing attack family distribution
-- Unseen testing attack names
-- Attack family mapping
+| Attack family | Records |
+|---|---:|
+| Normal | 67,343 |
+| DoS | 45,927 |
+| Probe | 11,656 |
+| R2L | 995 |
+| U2R | 52 |
+| **Total** | **125,973** |
 
-## 6. Project Structure
+Testing data:
+
+| Attack family | Records |
+|---|---:|
+| Normal | 9,711 |
+| DoS | 7,458 |
+| Probe | 2,421 |
+| R2L | 2,754 |
+| U2R | 200 |
+| **Total** | **22,544** |
+
+These distributions use the project's current attack-family mapping convention.
+
+## 6. Important Dataset Considerations
+
+### Original Train/Test Split
+
+The supplied KDDTrain+ and KDDTest+ partitions are preserved.
+
+The primary evaluation should use these original partitions rather than randomly recombining the datasets and creating a new split.
+
+### Unseen Test Attacks
+
+Some attack names appear in the test partition but not in the training partition.
+
+These are considered unseen attack names relative to the training data. This does not mean that they are missing from the attack mapping.
+
+### Avoiding Data Leakage
+
+Only the 41 network traffic features should be considered as model input candidates.
+
+The following columns must not be used as model input features when predicting their corresponding labels:
+
+- `attack_name`
+- `difficulty_level`
+- `attack_family`
+- `binary_label`
+
+Using target-derived information as input could cause data leakage and misleading evaluation results.
+
+### Checksum Verification
+
+MD5 checksums are used as file identity and integrity checks against the values pinned in the project.
+
+A matching checksum confirms that the local file matches the configured checksum. It does not independently establish the authenticity of the source.
+
+## 7. Project Structure
 
 ```text
 BrainyBeam_tasks/
@@ -166,24 +205,24 @@ BrainyBeam_tasks/
 │   └── label_mapping.py
 │
 ├── run_week01_corrected.py
+├── share_week01.py
+├── show_week01_reports.py
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## 7. Technologies Used
+**Note:** Diagnostic scripts, local backups, Python cache files, and generated ZIP archives are excluded from the core project structure.
+## 8. Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| Pandas | Data manipulation and analysis |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Git | Version control |
-| GitHub | Source code management |
+- Python
+- Pandas
+- Requests
+- Git and GitHub
 
-## 8. Installation and Setup
+Future development may introduce machine learning, Explainable AI, and RAG-related libraries.
+
+## 9. Installation and Setup
 
 ### Step 1: Clone the Repository
 
@@ -191,7 +230,7 @@ BrainyBeam_tasks/
 git clone https://github.com/jenilsoni25/BrainyBeam_tasks.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### Step 2: Navigate to the Project
 
 ```bash
 cd BrainyBeam_tasks
@@ -205,6 +244,12 @@ python -m venv .venv
 
 ### Step 4: Activate the Environment
 
+For Git Bash:
+
+```bash
+source .venv/Scripts/activate
+```
+
 For Windows PowerShell:
 
 ```powershell
@@ -217,54 +262,70 @@ For Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### Step 6: Execute the Week 01 Script
+### Step 6: Run the Week 01 Pipeline
 
 ```bash
 python run_week01_corrected.py
 ```
 
-**Note:** The script expects the raw dataset files to be available in `data/raw/`. If the files already exist, the script verifies them instead of downloading them again.
+The pipeline checks the dataset files, downloads files when required, verifies configured checksums and record counts, preserves the original partitions, generates processed CSV files, and creates reports.
 
-## 9. Reports and Documentation
+Run commands from the project root directory.
 
-The repository contains two supporting directories:
+## 10. Generated Reports
 
-**`docs/`**
-- `attack_mapping.csv` – Documents the mapping of individual attack names into attack families.
-- `feature_groups.md` – Describes the grouping of network traffic features.
+The pipeline generates reports in the `reports/` directory, including:
 
-**`reports/`**
+- Dataset metadata and provenance.
+- Data quality summary.
+- Feature inventory.
+- Training and testing attack-name distributions.
+- Training family distribution.
+- Testing family distribution.
+- Attack-family mapping.
+- Unseen test attack names.
 
-Contains generated outputs related to:
-- Dataset metadata
-- Feature inventory
-- Data quality validation
-- Attack distributions
-- Attack family distributions
-- Unseen testing attack names
-- Attack family mapping
+These reports support dataset verification and documentation before model development.
 
-These reports provide transparency into the dataset preparation and validation process.
+## 11. Current Development Status
 
-## 10. Important Notes
+| Component | Status |
+|---|---|
+| NSL-KDD acquisition | Completed |
+| Dataset verification | Completed |
+| Data quality analysis | Completed |
+| Attack-family mapping | Completed |
+| Processed dataset generation | Completed |
+| Dataset documentation | Completed |
+| Machine learning models | Planned |
+| Model evaluation | Planned |
+| Explainable AI integration | Planned |
+| RAG integration | Planned |
+| Cybersecurity assistant interface | Planned |
 
-- The original NSL-KDD training and testing partitions are preserved.
-- Original attack names and difficulty levels are retained.
-- Attack family labels are derived using a project-defined mapping convention.
-- Unseen attack names in the testing dataset are documented separately.
-- Dataset verification does not represent machine learning model performance.
-- The processed datasets are intended for subsequent network intrusion detection experiments.
+## 12. Future Development
 
-## 11. Author
+The next development phases are expected to include:
+
+1. Exploratory Data Analysis (EDA).
+2. Feature preprocessing and encoding.
+3. Machine learning model development.
+4. Model performance evaluation.
+5. Explainable AI integration using suitable techniques.
+6. Cybersecurity knowledge-base preparation.
+7. Retrieval-Augmented Generation integration.
+8. Development of an interactive cybersecurity assistant.
+
+These components will be implemented and evaluated in subsequent project phases.
+
+## 13. Author
 
 **Jenil Soni**
 
 M.Sc. Data Science
 
-GitHub: [@jenilsoni25](https://github.com/jenilsoni25)
+GitHub: [jenilsoni25](https://github.com/jenilsoni25)
 
 ---
 
-**Project:** Brainy Beam – Explainable RAG Cybersecurity Assistant for Network Threat Detection
-
-**Current Milestone:** Week 01 – NSL-KDD Dataset Acquisition, Verification, Preprocessing, and Analysis
+*This repository is under active development as part of the Brainy Beam project.*

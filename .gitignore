@@ -5,3 +5,15 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local backup and legacy scripts
+backup_before_mapping_fix/
+run_week01_legacy_backup.py
+docs/WEEK01_MENTOR_REPORT_TEMPLATE.md
+
+# Local diagnostic scripts
+check_attack_label.py
+check_dataset.py
+check_delimiters.py
+verify_test_source.py
+Week01_Reports.zip
