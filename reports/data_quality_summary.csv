@@ -1,3 +1,3 @@
-split,rows,original_source_columns,network_features,processed_columns,missing_cells_all_processed_columns,duplicate_full_processed_rows,unique_attack_names,unique_attack_families,invalid_or_non_numeric_numeric_feature_cells,infinite_numeric_feature_cells,rate_feature_cells_outside_0_to_1,binary_feature_cells_not_0_or_1
-train,125973,43,41,45,0,0,23,5,0,0,0,0
-test,22544,43,41,45,0,0,38,5,0,0,0,0
+split,rows,original_source_columns,network_features,processed_columns,missing_cells_all_processed_columns,duplicate_full_processed_rows,unique_attack_names,unique_attack_families,invalid_or_non_numeric_numeric_feature_cells,infinite_numeric_feature_cells,negative_integer_feature_cells,fractional_integer_feature_cells,rate_feature_cells_outside_0_to_1,binary_feature_cells_not_0_or_1
+train,125973,43,41,45,0,0,23,5,0,0,0,0,0,0
+test,22544,43,41,45,0,0,38,5,0,0,0,0,0,0

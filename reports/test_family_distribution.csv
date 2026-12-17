@@ -1,6 +1,6 @@
 attack_family,records
 Normal,9711
-DoS,7458
-R2L,2754
+DoS,7460
+R2L,2885
 Probe,2421
-U2R,200
+U2R,67

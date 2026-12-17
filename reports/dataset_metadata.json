@@ -1,6 +1,6 @@
 {
   "dataset": "NSL-KDD",
-  "source_note": "KDDTrain+ was downloaded from a Zenodo-hosted mirror. KDDTest+ was downloaded from the jmnwong GitHub repository. The original NSL-KDD dataset documentation is hosted by UNB.",
+  "source_note": "KDDTrain+ was downloaded from a Zenodo-hosted mirror; KDDTest+ was downloaded from the jmnwong GitHub mirror; UNB documentation is used for dataset background. These are distinct source locations.",
   "files": {
     "KDDTrain+.txt": {
       "url": "https://zenodo.org/records/17424143/files/KDDTrain%2B.txt?download=1",
@@ -18,7 +18,7 @@
       "expected_rows": 22544,
       "expected_md5": "7c6d1b1af246690766394920d6b4c751",
       "observed_md5": "7c6d1b1af246690766394920d6b4c751",
-      "checksum_note": "Pinned project checksum. For KDDTest+, this checksum was calculated locally and is not claimed to be source-published."
+      "checksum_note": "Pinned project checksum; the KDDTest+ value was calculated locally and is not claimed to be source-published."
     }
   },
   "train_records": 125973,
@@ -26,9 +26,41 @@
   "network_features": 41,
   "original_source_columns": 43,
   "processed_columns": 45,
-  "split_protocol": "Preserve the supplied KDDTrain+ and KDDTest+ partitions. Do not randomly recombine or split them for the primary evaluation.",
-  "label_protocol": "Keep the original attack_name and difficulty_level; derive attack_family and binary_label as additional project columns.",
-  "attack_family_mapping_note": "Family labels are derived using ATTACK_MAP in src/label_mapping.py. The NSL-KDD files provide attack names; family mapping is a project-derived convention and must be cited/approved.",
+  "split_protocol": "Preserve the supplied KDDTrain+ and KDDTest+ partitions; do not randomly recombine or re-split them for the primary evaluation.",
+  "label_protocol": "Keep attack_name and difficulty_level; derive attack_family and binary_label as additional columns.",
+  "attack_family_taxonomy": "Project-selected conventional grouping: httptunnel is R2L and worm is DoS. Published papers do not all use identical attack-family taxonomies; the selected convention is documented in README.md and checked against the expected class counts.",
+  "expected_family_counts": {
+    "train": {
+      "Normal": 67343,
+      "DoS": 45927,
+      "Probe": 11656,
+      "R2L": 995,
+      "U2R": 52
+    },
+    "test": {
+      "Normal": 9711,
+      "DoS": 7460,
+      "Probe": 2421,
+      "R2L": 2885,
+      "U2R": 67
+    }
+  },
+  "observed_family_counts": {
+    "train": {
+      "Normal": 67343,
+      "DoS": 45927,
+      "Probe": 11656,
+      "R2L": 995,
+      "U2R": 52
+    },
+    "test": {
+      "Normal": 9711,
+      "DoS": 7460,
+      "R2L": 2885,
+      "Probe": 2421,
+      "U2R": 67
+    }
+  },
   "unseen_test_attack_names": [
     "apache2",
     "httptunnel",
@@ -48,6 +80,6 @@
     "xsnoop",
     "xterm"
   ],
-  "generated_at_utc": "2026-12-17T07:51:05.319908+00:00",
+  "generated_at_utc": "2026-12-17T08:27:13.038446+00:00",
   "md5_note": "MD5 is used as a file identity/integrity check, not as a modern cryptographic security guarantee."
 }

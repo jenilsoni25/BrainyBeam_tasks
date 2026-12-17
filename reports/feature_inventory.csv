@@ -1,42 +1,42 @@
-feature,data_type_group,available_in_train_and_test,description
-duration,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-protocol_type,Categorical,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-service,Categorical,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-flag,Categorical,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-src_bytes,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_bytes,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-land,Binary,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-wrong_fragment,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-urgent,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-hot,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_failed_logins,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-logged_in,Binary,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_compromised,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-root_shell,Binary,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-su_attempted,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_root,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_file_creations,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_shells,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_access_files,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-num_outbound_cmds,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-is_host_login,Binary,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-is_guest_login,Binary,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-count,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-srv_count,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-serror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-srv_serror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-rerror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-srv_rerror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-same_srv_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-diff_srv_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-srv_diff_host_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_count,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_srv_count,Numeric count/value,Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_same_srv_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_diff_srv_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_same_src_port_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_srv_diff_host_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_serror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_srv_serror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_rerror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
-dst_host_srv_rerror_rate,Numeric rate (expected 0-1),Yes,Feature name and broad type recorded for inventory; consult the dataset documentation for the formal definition.
+feature,data_type_group,available_in_train,available_in_test,eligible_as_model_input_candidate,description
+duration,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+protocol_type,Categorical,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+service,Categorical,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+flag,Categorical,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+src_bytes,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_bytes,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+land,Binary,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+wrong_fragment,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+urgent,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+hot,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_failed_logins,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+logged_in,Binary,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_compromised,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+root_shell,Binary,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+su_attempted,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_root,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_file_creations,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_shells,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_access_files,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+num_outbound_cmds,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+is_host_login,Binary,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+is_guest_login,Binary,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+count,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+srv_count,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+serror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+srv_serror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+rerror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+srv_rerror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+same_srv_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+diff_srv_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+srv_diff_host_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_count,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_srv_count,Numeric count/value,Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_same_srv_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_diff_srv_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_same_src_port_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_srv_diff_host_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_serror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_srv_serror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_rerror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.
+dst_host_srv_rerror_rate,Numeric rate (0-1),Yes,Yes,Yes,Refer to the NSL-KDD feature documentation for the formal definition.

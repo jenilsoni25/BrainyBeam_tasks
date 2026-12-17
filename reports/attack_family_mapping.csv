@@ -1,41 +1,41 @@
-attack_name,attack_family,binary_label,mapping_note
-apache2,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-back,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-buffer_overflow,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-ftp_write,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-guess_passwd,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-httptunnel,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-imap,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-ipsweep,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-land,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-loadmodule,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-mailbomb,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-mscan,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-multihop,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-named,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-neptune,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-nmap,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-normal,Normal,Benign,Project mapping; verify taxonomy citation/mentor convention.
-perl,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-phf,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-pod,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-portsweep,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-processtable,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-ps,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-rootkit,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-saint,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-satan,Probe,Attack,Project mapping; verify taxonomy citation/mentor convention.
-sendmail,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-smurf,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-snmpgetattack,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-snmpguess,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-spy,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-sqlattack,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
-teardrop,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-udpstorm,DoS,Attack,Project mapping; verify taxonomy citation/mentor convention.
-warezclient,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-warezmaster,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-worm,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-xlock,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-xsnoop,R2L,Attack,Project mapping; verify taxonomy citation/mentor convention.
-xterm,U2R,Attack,Project mapping; verify taxonomy citation/mentor convention.
+attack_name,attack_family,binary_label,description,mapping_basis
+normal,Normal,Benign,Normal network connection,Project-selected conventional NSL-KDD family taxonomy; see README references.
+back,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+land,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+neptune,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+pod,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+smurf,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+teardrop,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+mailbomb,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+apache2,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+processtable,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+udpstorm,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+worm,DoS,Attack,Denial of Service,Project-selected conventional NSL-KDD family taxonomy; see README references.
+ipsweep,Probe,Attack,Network probing/scanning,Project-selected conventional NSL-KDD family taxonomy; see README references.
+nmap,Probe,Attack,Network probing/scanning,Project-selected conventional NSL-KDD family taxonomy; see README references.
+portsweep,Probe,Attack,Network probing/scanning,Project-selected conventional NSL-KDD family taxonomy; see README references.
+satan,Probe,Attack,Network probing/scanning,Project-selected conventional NSL-KDD family taxonomy; see README references.
+mscan,Probe,Attack,Network probing/scanning,Project-selected conventional NSL-KDD family taxonomy; see README references.
+saint,Probe,Attack,Network probing/scanning,Project-selected conventional NSL-KDD family taxonomy; see README references.
+ftp_write,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+guess_passwd,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+imap,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+multihop,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+phf,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+spy,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+warezclient,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+warezmaster,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+sendmail,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+named,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+snmpgetattack,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+snmpguess,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+xlock,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+xsnoop,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+httptunnel,R2L,Attack,Remote-to-local access,Project-selected conventional NSL-KDD family taxonomy; see README references.
+buffer_overflow,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.
+loadmodule,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.
+perl,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.
+rootkit,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.
+sqlattack,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.
+xterm,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.
+ps,U2R,Attack,User-to-root privilege escalation,Project-selected conventional NSL-KDD family taxonomy; see README references.

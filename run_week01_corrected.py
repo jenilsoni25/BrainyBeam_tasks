@@ -1,21 +1,11 @@
-"""
-Week 01: NSL-KDD acquisition, verification, label mapping and reporting.
+"""Week 01: NSL-KDD acquisition, verification, label mapping and reporting.
+
 Run from the project root:
     python run_week01_corrected.py
 
-This script:
-- Downloads the supplied KDDTrain+ and KDDTest+ partitions.
-- Verifies pinned MD5 checksums and expected record counts.
-- Preserves the provided train/test split (no random re-splitting).
-- Validates the original 43-column structure (41 features + attack + difficulty).
-- Derives attack_family and binary_label as additional columns.
-- Produces data-quality, class-distribution, feature-inventory and metadata reports.
-
-Important provenance:
-- KDDTrain+ is downloaded from the Zenodo-hosted mirror configured below.
-- KDDTest+ is downloaded from the GitHub mirror configured below.
-- The test MD5 is pinned locally in this script; it is not claimed to be a
-  checksum published by Zenodo or GitHub.
+The script preserves the supplied train/test partitions, validates the source
+files and derived labels, and stops if a required quality or distribution check
+fails. It does not train a model or randomly split/recombine the datasets.
 """
 
 from pathlib import Path
@@ -23,10 +13,11 @@ import hashlib
 import json
 import sys
 from datetime import datetime, timezone
-from src.label_mapping import ATTACK_MAP
+
 import pandas as pd
 import requests
 
+from src.label_mapping import ATTACK_MAP
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
@@ -36,7 +27,6 @@ DOCS = ROOT / "docs"
 
 for directory in (RAW, PROCESSED, REPORTS, DOCS):
     directory.mkdir(parents=True, exist_ok=True)
-
 
 FILES = {
     "KDDTrain+.txt": {
@@ -69,15 +59,7 @@ FEATURES = [
     "dst_host_srv_serror_rate", "dst_host_rerror_rate",
     "dst_host_srv_rerror_rate",
 ]
-
 COLUMN_NAMES = FEATURES + ["attack_name", "difficulty_level"]
-assert len(FEATURES) == 41
-assert len(COLUMN_NAMES) == 43
-
-
-# Conventional NSL-KDD / KDD Cup attack-family grouping.
-# Review this mapping with the project mentor and cite the taxonomy used in
-# the final report. The dataset itself supplies attack names, not family labels.
 
 CATEGORICAL_FEATURES = {"protocol_type", "service", "flag"}
 BINARY_FEATURES = {
@@ -92,43 +74,48 @@ RATE_FEATURES = {
     "dst_host_rerror_rate", "dst_host_srv_rerror_rate",
 }
 INTEGER_FEATURES = set(FEATURES) - CATEGORICAL_FEATURES - RATE_FEATURES
+NUMERIC_FEATURES = sorted(INTEGER_FEATURES | RATE_FEATURES)
+
+# Explicitly selected conventional family taxonomy. These expected counts are
+# validation targets for this exact KDDTrain+/KDDTest+ pair and this taxonomy.
+EXPECTED_FAMILY_COUNTS = {
+    "train": {"Normal": 67343, "DoS": 45927, "Probe": 11656, "R2L": 995, "U2R": 52},
+    "test": {"Normal": 9711, "DoS": 7460, "Probe": 2421, "R2L": 2885, "U2R": 67},
+}
 
 
 def md5_file(path: Path) -> str:
     digest = hashlib.md5()
-    with path.open("rb") as file_handle:
-        for chunk in iter(lambda: file_handle.read(1024 * 1024), b""):
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
 
 
 def download_file(filename: str, info: dict) -> Path:
     destination = RAW / filename
+    if destination.exists() and md5_file(destination) == info["md5"]:
+        print(f"[OK] Existing file checksum verified: {filename}")
+        return destination
 
     if destination.exists():
-        actual = md5_file(destination)
-        if actual == info["md5"]:
-            print(f"[OK] Existing file checksum verified: {filename}")
-            return destination
-        print(f"[WARN] Checksum mismatch; downloading again: {filename}")
-        destination.unlink()
-
-    print(f"[DOWNLOAD] {filename}")
-    response = requests.get(info["url"], stream=True, timeout=(30, 180))
-    response.raise_for_status()
+        print(f"[WARN] Existing checksum mismatch; replacing file: {filename}")
 
     temp_path = destination.with_suffix(destination.suffix + ".part")
+    print(f"[DOWNLOAD] {filename}")
     try:
-        with temp_path.open("wb") as file_handle:
+        response = requests.get(info["url"], stream=True, timeout=(30, 180))
+        response.raise_for_status()
+        with temp_path.open("wb") as handle:
             for chunk in response.iter_content(chunk_size=1024 * 1024):
                 if chunk:
-                    file_handle.write(chunk)
+                    handle.write(chunk)
 
-        actual = md5_file(temp_path)
-        if actual != info["md5"]:
+        observed = md5_file(temp_path)
+        if observed != info["md5"]:
             raise ValueError(
                 f"Checksum mismatch for {filename}: expected {info['md5']}, "
-                f"received {actual}. The file was not accepted."
+                f"received {observed}. The downloaded file was rejected."
             )
         temp_path.replace(destination)
     except Exception:
@@ -143,37 +130,30 @@ def load_dataset(path: Path) -> pd.DataFrame:
     if path.name not in FILES:
         raise ValueError(f"Unknown dataset file: {path.name}")
 
-    delimiter = FILES[path.name]["delimiter"]
     frame = pd.read_csv(
         path,
-        sep=delimiter,
+        sep=FILES[path.name]["delimiter"],
         header=None,
         names=COLUMN_NAMES,
-        dtype={"protocol_type": "string", "service": "string", "flag": "string",
-               "attack_name": "string"},
+        dtype={
+            "protocol_type": "string", "service": "string", "flag": "string",
+            "attack_name": "string",
+        },
     )
 
     if frame.shape[1] != 43:
-        raise ValueError(
-            f"{path.name}: expected 43 original columns, got {frame.shape[1]}"
-        )
-
+        raise ValueError(f"{path.name}: expected 43 source columns, got {frame.shape[1]}")
     if len(frame) != FILES[path.name]["expected_rows"]:
         raise ValueError(
-            f"{path.name}: expected {FILES[path.name]['expected_rows']} rows, "
-            f"got {len(frame)}"
+            f"{path.name}: expected {FILES[path.name]['expected_rows']} rows, got {len(frame)}"
         )
 
-    frame["attack_name"] = (
-        frame["attack_name"].str.strip().str.lower().str.rstrip(".")
-    )
-    if frame["attack_name"].isna().any():
-        raise ValueError(f"{path.name}: missing attack_name values")
+    frame["attack_name"] = frame["attack_name"].str.strip().str.lower().str.rstrip(".")
+    if frame["attack_name"].isna().any() or (frame["attack_name"] == "").any():
+        raise ValueError(f"{path.name}: missing or blank attack_name values")
 
     frame["attack_family"] = frame["attack_name"].map(ATTACK_MAP)
-    unknown = sorted(
-        frame.loc[frame["attack_family"].isna(), "attack_name"].unique().tolist()
-    )
+    unknown = sorted(frame.loc[frame["attack_family"].isna(), "attack_name"].unique().tolist())
     if unknown:
         raise ValueError(f"Unmapped attack labels in {path.name}: {unknown}")
 
@@ -186,27 +166,20 @@ def load_dataset(path: Path) -> pd.DataFrame:
 def build_quality_report(splits: dict[str, pd.DataFrame]) -> pd.DataFrame:
     rows = []
     for split_name, frame in splits.items():
-        original = frame[COLUMN_NAMES]
-        numeric = original[sorted(INTEGER_FEATURES | RATE_FEATURES)].apply(
-            pd.to_numeric, errors="coerce"
+        numeric = frame[NUMERIC_FEATURES].apply(pd.to_numeric, errors="coerce")
+        invalid_numeric = int(numeric.isna().sum().sum())
+        infinite_numeric = int(numeric.isin([float("inf"), float("-inf")]).sum().sum())
+        negative_numeric = int((numeric[sorted(INTEGER_FEATURES)] < 0).sum().sum())
+        fractional_integer = int(
+            (numeric[sorted(INTEGER_FEATURES)] % 1 != 0).sum().sum()
         )
-
-        invalid_numeric_cells = int(numeric.isna().sum().sum())
-        infinite_numeric_cells = int(
-            numeric.isin([float("inf"), float("-inf")]).sum().sum()
+        out_of_range_rates = sum(
+            int(((numeric[column] < 0) | (numeric[column] > 1)).sum())
+            for column in RATE_FEATURES
         )
-
-        out_of_range_rate_cells = 0
-        for column in RATE_FEATURES:
-            out_of_range_rate_cells += int(
-                ((numeric[column] < 0) | (numeric[column] > 1)).sum()
-            )
-
-        invalid_binary_cells = 0
-        for column in BINARY_FEATURES:
-            invalid_binary_cells += int(
-                (~numeric[column].isin([0, 1])).sum()
-            )
+        invalid_binary = sum(
+            int((~numeric[column].isin([0, 1])).sum()) for column in BINARY_FEATURES
+        )
 
         rows.append({
             "split": split_name,
@@ -218,13 +191,47 @@ def build_quality_report(splits: dict[str, pd.DataFrame]) -> pd.DataFrame:
             "duplicate_full_processed_rows": int(frame.duplicated().sum()),
             "unique_attack_names": int(frame["attack_name"].nunique()),
             "unique_attack_families": int(frame["attack_family"].nunique()),
-            "invalid_or_non_numeric_numeric_feature_cells": invalid_numeric_cells,
-            "infinite_numeric_feature_cells": infinite_numeric_cells,
-            "rate_feature_cells_outside_0_to_1": out_of_range_rate_cells,
-            "binary_feature_cells_not_0_or_1": invalid_binary_cells,
+            "invalid_or_non_numeric_numeric_feature_cells": invalid_numeric,
+            "infinite_numeric_feature_cells": infinite_numeric,
+            "negative_integer_feature_cells": negative_numeric,
+            "fractional_integer_feature_cells": fractional_integer,
+            "rate_feature_cells_outside_0_to_1": out_of_range_rates,
+            "binary_feature_cells_not_0_or_1": invalid_binary,
         })
 
     return pd.DataFrame(rows)
+
+
+def validate_quality_report(report: pd.DataFrame) -> None:
+    zero_required = [
+        "missing_cells_all_processed_columns",
+        "duplicate_full_processed_rows",
+        "invalid_or_non_numeric_numeric_feature_cells",
+        "infinite_numeric_feature_cells",
+        "negative_integer_feature_cells",
+        "fractional_integer_feature_cells",
+        "rate_feature_cells_outside_0_to_1",
+        "binary_feature_cells_not_0_or_1",
+    ]
+    failures = []
+    for _, row in report.iterrows():
+        for column in zero_required:
+            if int(row[column]) != 0:
+                failures.append(f"{row['split']}: {column}={int(row[column])}")
+    if failures:
+        raise ValueError("Data-quality validation failed:\n- " + "\n- ".join(failures))
+
+
+def validate_family_distribution(split_name: str, frame: pd.DataFrame) -> None:
+    observed = frame["attack_family"].value_counts().to_dict()
+    expected = EXPECTED_FAMILY_COUNTS[split_name]
+    observed_all = {family: int(observed.get(family, 0)) for family in expected}
+    if observed_all != expected:
+        raise ValueError(
+            f"{split_name} attack-family distribution does not match the selected "
+            f"taxonomy. Expected {expected}; observed {observed_all}. "
+            "Review docs/attack_mapping.csv and the source files before proceeding."
+        )
 
 
 def save_feature_inventory() -> None:
@@ -235,94 +242,72 @@ def save_feature_inventory() -> None:
         elif feature in BINARY_FEATURES:
             kind = "Binary"
         elif feature in RATE_FEATURES:
-            kind = "Numeric rate (expected 0-1)"
+            kind = "Numeric rate (0-1)"
         else:
             kind = "Numeric count/value"
-
         rows.append({
             "feature": feature,
             "data_type_group": kind,
-            "available_in_train_and_test": "Yes",
-            "description": (
-                "Feature name and broad type recorded for inventory; consult "
-                "the dataset documentation for the formal definition."
-            ),
+            "available_in_train": "Yes",
+            "available_in_test": "Yes",
+            "eligible_as_model_input_candidate": "Yes",
+            "description": "Refer to the NSL-KDD feature documentation for the formal definition.",
         })
-
     pd.DataFrame(rows).to_csv(REPORTS / "feature_inventory.csv", index=False)
 
 
 def main() -> None:
-    print("=== WEEK 01: NSL-KDD ACQUISITION & VERIFICATION ===")
-    paths = {
-        filename: download_file(filename, info)
-        for filename, info in FILES.items()
-    }
+    if len(FEATURES) != 41 or len(COLUMN_NAMES) != 43:
+        raise AssertionError("Internal schema error: expected 41 features and 43 source columns.")
 
+    print("=== WEEK 01: NSL-KDD ACQUISITION & VERIFICATION ===")
+    paths = {name: download_file(name, info) for name, info in FILES.items()}
     train = load_dataset(paths["KDDTrain+.txt"])
     test = load_dataset(paths["KDDTest+.txt"])
     splits = {"train": train, "test": test}
 
-    # Explicitly preserve and verify the provided train/test partitions.
     for split_name, frame in splits.items():
-        if len(frame.columns) != 45:
-            raise AssertionError(
-                f"{split_name}: expected 45 processed columns, got {len(frame.columns)}"
-            )
-        if frame.shape[1] - 2 != 43:
-            raise AssertionError(
-                f"{split_name}: expected 43 original source columns"
-            )
+        if frame.shape != (FILES["KDDTrain+.txt"]["expected_rows"] if split_name == "train" else FILES["KDDTest+.txt"]["expected_rows"], 45):
+            raise AssertionError(f"{split_name}: unexpected processed shape {frame.shape}")
+        validate_family_distribution(split_name, frame)
 
-    print("[OK] Original train/test partitions and dimensions verified.")
+    quality_report = build_quality_report(splits)
+    validate_quality_report(quality_report)
+    print("[OK] Structure, labels, family distributions and data-quality checks passed.")
 
-    # Save verified processed files. No scaling, oversampling or re-splitting.
+    # Write outputs only after all blocking validations pass.
     train.to_csv(PROCESSED / "train_verified.csv", index=False)
     test.to_csv(PROCESSED / "test_verified.csv", index=False)
+    quality_report.to_csv(REPORTS / "data_quality_summary.csv", index=False)
 
     for split_name, frame in splits.items():
-        (
-            frame["attack_family"].value_counts()
-            .rename_axis("attack_family").reset_index(name="records")
-            .to_csv(REPORTS / f"{split_name}_family_distribution.csv", index=False)
-        )
-        (
-            frame["attack_name"].value_counts()
-            .rename_axis("attack_name").reset_index(name="records")
-            .to_csv(REPORTS / f"{split_name}_attack_name_distribution.csv", index=False)
-        )
+        frame["attack_family"].value_counts().rename_axis("attack_family").reset_index(
+            name="records"
+        ).to_csv(REPORTS / f"{split_name}_family_distribution.csv", index=False)
+        frame["attack_name"].value_counts().rename_axis("attack_name").reset_index(
+            name="records"
+        ).to_csv(REPORTS / f"{split_name}_attack_name_distribution.csv", index=False)
 
     train_attack_names = set(train["attack_name"].unique()) - {"normal"}
     test_attack_names = set(test["attack_name"].unique()) - {"normal"}
     unseen_test_attacks = sorted(test_attack_names - train_attack_names)
-
-    build_quality_report(splits).to_csv(
-        REPORTS / "data_quality_summary.csv", index=False
+    pd.DataFrame({"test_attack_not_seen_in_train": unseen_test_attacks}).to_csv(
+        REPORTS / "unseen_test_attacks.csv", index=False
     )
-    pd.DataFrame({
-        "test_attack_not_seen_in_train": unseen_test_attacks
-    }).to_csv(REPORTS / "unseen_test_attacks.csv", index=False)
 
-    mapping_rows = [
-        {
-            "attack_name": attack_name,
-            "attack_family": family,
-            "binary_label": "Benign" if family == "Normal" else "Attack",
-            "mapping_note": "Project mapping; verify taxonomy citation/mentor convention.",
-        }
-        for attack_name, family in sorted(ATTACK_MAP.items())
-    ]
-    pd.DataFrame(mapping_rows).to_csv(
-        REPORTS / "attack_family_mapping.csv", index=False
+    mapping_frame = pd.read_csv(DOCS / "attack_mapping.csv")
+    mapping_frame["mapping_basis"] = (
+        "Project-selected conventional NSL-KDD family taxonomy; see README references."
     )
+    mapping_frame.to_csv(REPORTS / "attack_family_mapping.csv", index=False)
     save_feature_inventory()
 
     metadata = {
         "dataset": "NSL-KDD",
         "source_note": (
-            "KDDTrain+ was downloaded from a Zenodo-hosted mirror. "
-            "KDDTest+ was downloaded from the jmnwong GitHub repository. "
-            "The original NSL-KDD dataset documentation is hosted by UNB."
+            "KDDTrain+ was downloaded from a Zenodo-hosted mirror; KDDTest+ was "
+            "downloaded from the jmnwong GitHub mirror; UNB documentation is used "
+            "for dataset background. These are distinct source locations."
         ),
         "files": {
             filename: {
@@ -333,8 +318,8 @@ def main() -> None:
                 "expected_md5": info["md5"],
                 "observed_md5": md5_file(paths[filename]),
                 "checksum_note": (
-                    "Pinned project checksum. For KDDTest+, this checksum was "
-                    "calculated locally and is not claimed to be source-published."
+                    "Pinned project checksum; the KDDTest+ value was calculated locally "
+                    "and is not claimed to be source-published."
                     if filename == "KDDTest+.txt"
                     else "Checksum configured for the Zenodo-hosted mirror."
                 ),
@@ -347,24 +332,27 @@ def main() -> None:
         "original_source_columns": len(COLUMN_NAMES),
         "processed_columns": len(train.columns),
         "split_protocol": (
-            "Preserve the supplied KDDTrain+ and KDDTest+ partitions. "
-            "Do not randomly recombine or split them for the primary evaluation."
+            "Preserve the supplied KDDTrain+ and KDDTest+ partitions; do not randomly "
+            "recombine or re-split them for the primary evaluation."
         ),
         "label_protocol": (
-            "Keep the original attack_name and difficulty_level; derive "
-            "attack_family and binary_label as additional project columns."
+            "Keep attack_name and difficulty_level; derive attack_family and "
+            "binary_label as additional columns."
         ),
-        "attack_family_mapping_note": (
-            "Family labels are derived using ATTACK_MAP in src/label_mapping.py. "
-            "The NSL-KDD files provide attack names; family mapping is a "
-            "project-derived convention and must be cited/approved."
+        "attack_family_taxonomy": (
+            "Project-selected conventional grouping: httptunnel is R2L and worm is DoS. "
+            "Published papers do not all use identical attack-family taxonomies; "
+            "the selected convention is documented in README.md and checked against "
+            "the expected class counts."
         ),
+        "expected_family_counts": EXPECTED_FAMILY_COUNTS,
+        "observed_family_counts": {
+            name: {k: int(v) for k, v in frame["attack_family"].value_counts().to_dict().items()}
+            for name, frame in splits.items()
+        },
         "unseen_test_attack_names": unseen_test_attacks,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "md5_note": (
-            "MD5 is used as a file identity/integrity check, not as a modern "
-            "cryptographic security guarantee."
-        ),
+        "md5_note": "MD5 is used as a file identity/integrity check, not as a modern cryptographic security guarantee.",
     }
     (REPORTS / "dataset_metadata.json").write_text(
         json.dumps(metadata, indent=2), encoding="utf-8"
@@ -376,20 +364,17 @@ def main() -> None:
     print(f"Network features : {len(FEATURES)}")
     print(f"Original columns : {len(COLUMN_NAMES)}")
     print(f"Processed columns: {len(train.columns)}")
-    print("\nTraining family distribution:")
-    print(train["attack_family"].value_counts().to_string())
-    print("\nTesting family distribution:")
-    print(test["attack_family"].value_counts().to_string())
+    for split_name, frame in splits.items():
+        print(f"\n{split_name.title()} family distribution:")
+        print(frame["attack_family"].value_counts().to_string())
     print("\nUnseen test attack names:")
     print(unseen_test_attacks)
-    print("\n[COMPLETE] Reports and processed CSVs saved.")
-    print("Review the mapping convention and quality report before submission.")
+    print("\n[COMPLETE] All blocking validations passed; reports and processed CSVs saved.")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
-        import traceback
-        traceback.print_exc()
-        sys.exit(1)
+    except Exception as error:
+        print(f"\n[FAILED] {error}", file=sys.stderr)
+        raise SystemExit(1)

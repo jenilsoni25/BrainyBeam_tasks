@@ -52,9 +52,29 @@ The project uses the following dataset mirrors:
 - **KDDTest+:** [GitHub NSL-KDD dataset mirror](https://github.com/jmnwong/NSL-KDD-Dataset)
 - **Original dataset documentation:** [University of New Brunswick (UNB)](https://www.unb.ca/cic/datasets/nsl.html)
 
+- MDPI — A Hybrid Intrusion Detection Model Using EGA-PSO and Improved Random Forest Method
+- MDPI — An Efficient Intrusion Detection Method Based on LightGBM and Autoencoder
+
 The training and testing files have separate download sources. The project does not claim that both files were downloaded from the same source.
 
 ## 4. Attack Categories
+
+
+### Attack-family taxonomy convention
+
+This project uses the following selected NSL-KDD attack-family convention:
+
+- `httptunnel` is classified as R2L.
+- `worm` is classified as DoS.
+
+Published research does not use exactly the same grouping in every study.
+The project therefore documents its selected convention explicitly in
+`docs/attack_mapping.csv`.
+
+The expected train/test family distributions are checked by the Week 01
+pipeline to detect unintended changes in the mapping.
+
+
 
 Individual attack names are mapped into five broader categories.
 
@@ -119,22 +139,21 @@ Training data:
 
 | Attack family | Records |
 |---|---:|
-| Normal | 67,343 |
-| DoS | 45,927 |
-| Probe | 11,656 |
-| R2L | 995 |
-| U2R | 52 |
-| **Total** | **125,973** |
+| Normal | 9,711 |
+| DoS | 7,460 |
+| Probe | 2,421 |
+| R2L | 2,885 |
+| U2R | 67 |
+| **Total** | **22,544** |
 
 Testing data:
-
 | Attack family | Records |
 |---|---:|
 | Normal | 9,711 |
-| DoS | 7,458 |
+| DoS | 7,460 |
 | Probe | 2,421 |
-| R2L | 2,754 |
-| U2R | 200 |
+| R2L | 2,885 |
+| U2R | 67 |
 | **Total** | **22,544** |
 
 These distributions use the project's current attack-family mapping convention.

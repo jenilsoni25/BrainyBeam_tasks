@@ -10,6 +10,7 @@ mailbomb,DoS,Attack,Denial of Service
 apache2,DoS,Attack,Denial of Service
 processtable,DoS,Attack,Denial of Service
 udpstorm,DoS,Attack,Denial of Service
+worm,DoS,Attack,Denial of Service
 ipsweep,Probe,Attack,Network probing/scanning
 nmap,Probe,Attack,Network probing/scanning
 portsweep,Probe,Attack,Network probing/scanning
@@ -30,8 +31,7 @@ snmpgetattack,R2L,Attack,Remote-to-local access
 snmpguess,R2L,Attack,Remote-to-local access
 xlock,R2L,Attack,Remote-to-local access
 xsnoop,R2L,Attack,Remote-to-local access
-httptunnel,U2R,Attack,User-to-root privilege escalation
-worm,R2L,Attack,Remote-to-local access; confirm convention with mentor
+httptunnel,R2L,Attack,Remote-to-local access
 buffer_overflow,U2R,Attack,User-to-root privilege escalation
 loadmodule,U2R,Attack,User-to-root privilege escalation
 perl,U2R,Attack,User-to-root privilege escalation
