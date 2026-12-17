@@ -137,14 +137,15 @@ The binary classification labels are:
 
 Training data:
 
-| Attack family | Records |
+| Attack Family | Records |
 |---|---:|
-| Normal | 9,711 |
-| DoS | 7,460 |
-| Probe | 2,421 |
-| R2L | 2,885 |
-| U2R | 67 |
-| **Total** | **22,544** |
+| Normal | 67,343 |
+| DoS | 45,927 |
+| Probe | 11,656 |
+| R2L | 995 |
+| U2R | 52 |
+| **Total** | **125,973** |
+
 
 Testing data:
 | Attack family | Records |
